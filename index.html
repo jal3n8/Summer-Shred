@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day Training Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --text: #e8e8e0;
+    --muted: #555;
+    --push: #e63946;
+    --pull: #457b9d;
+    --legs: #2dc653;
+    --shoulders: #f4a261;
+    --arms: #9b5de5;
+    --conditioning: #333;
+    --recovery: #aaa;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 24px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    color: var(--text);
+  }
+
+  h1 span { color: var(--gold); }
+
+  .header-sub {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+  }
+
+  /* WEEKLY OVERVIEW BAR */
+  .week-bar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 56px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .day-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-pill::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .day-pill.push::before { background: var(--push); }
+  .day-pill.pull::before { background: var(--pull); }
+  .day-pill.legs::before { background: var(--legs); }
+  .day-pill.shoulders::before { background: var(--shoulders); }
+  .day-pill.arms::before { background: var(--arms); }
+  .day-pill.conditioning::before { background: var(--muted); }
+  .day-pill.recovery::before { background: var(--recovery); }
+
+  .day-pill { background: var(--surface); border-color: var(--border); }
+  .day-pill:hover { transform: translateY(-2px); border-color: #333; }
+
+  .day-pill.active { border-color: #444; }
+
+  .day-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .day-pill.push .day-num { color: var(--push); }
+  .day-pill.pull .day-num { color: var(--pull); }
+  .day-pill.legs .day-num { color: var(--legs); }
+  .day-pill.shoulders .day-num { color: var(--shoulders); }
+  .day-pill.arms .day-num { color: var(--arms); }
+  .day-pill.conditioning .day-num { color: var(--muted); }
+  .day-pill.recovery .day-num { color: var(--recovery); }
+
+  .day-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .sauna-badge {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    font-size: 9px;
+  }
+
+  /* SECTIONS */
+  .sections {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .section-header:hover { background: #161616; }
+
+  .section-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .push .section-dot { background: var(--push); }
+  .pull .section-dot { background: var(--pull); }
+  .legs .section-dot { background: var(--legs); }
+  .shoulders .section-dot { background: var(--shoulders); }
+  .arms .section-dot { background: var(--arms); }
+  .conditioning .section-dot { background: var(--muted); }
+  .recovery .section-dot { background: var(--recovery); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    flex: 1;
+  }
+
+  .push .section-title { color: var(--push); }
+  .pull .section-title { color: var(--pull); }
+  .legs .section-title { color: var(--legs); }
+  .shoulders .section-title { color: var(--shoulders); }
+  .arms .section-title { color: var(--arms); }
+  .conditioning .section-title { color: #888; }
+  .recovery .section-title { color: var(--recovery); }
+
+  .section-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .chevron {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+
+  .section.open .chevron { transform: rotate(180deg); }
+
+  .section-body {
+    display: none;
+    padding: 0 24px 20px;
+  }
+
+  .section.open .section-body { display: block; }
+
+  /* TABLE */
+  .exercise-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .exercise-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exercise-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid #161616;
+    vertical-align: middle;
+  }
+
+  .exercise-table tr:last-child td { border-bottom: none; }
+
+  .ex-name {
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .star { color: var(--gold); font-size: 11px; }
+
+  .sets-badge {
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #888;
+    display: inline-block;
+  }
+
+  .range-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .target-reps {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .tempo-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 0.05em;
+  }
+
+  /* VISUAL REP BAR */
+  .rep-bar-wrap {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .rep-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #333;
+  }
+
+  .rep-dot.filled { background: var(--gold); }
+
+  /* SPECIAL BLOCKS */
+  .abs-block, .cardio-block {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: #0e0e0e;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .abs-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .abs-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 13px;
+    color: #aaa;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .abs-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--muted);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* BOTTOM CARDS */
+  .bottom-grid {
+    max-width: 900px;
+    margin: 32px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .progression-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #161616;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+  }
+
+  .progression-row:last-child { border-bottom: none; }
+
+  .prog-range { color: var(--muted); }
+  .prog-goal { color: var(--gold); font-weight: 500; }
+
+  .nutrition-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #161616;
+    font-size: 12px;
+  }
+
+  .nutrition-item:last-child { border-bottom: none; }
+  .nutr-label { color: var(--muted); font-family: 'DM Mono', monospace; font-size: 10px; }
+  .nutr-val { color: var(--text); font-family: 'DM Mono', monospace; font-size: 11px; }
+
+  .sauna-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #161616;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+  }
+
+  .sauna-item:last-child { border-bottom: none; }
+  .sauna-day { color: var(--muted); }
+  .sauna-check { color: var(--legs); }
+
+  @media (max-width: 600px) {
+    .bottom-grid { grid-template-columns: 1fr; }
+    .week-bar { gap: 2px; }
+    .day-label { font-size: 7px; }
+    .day-num { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Training Protocol · 7-Day Rotation</div>
+  <h1>STAY<span>.</span><br>STRONG<span>.</span></h1>
+  <div class="header-sub">SUMMER SHRED — CHASE THE TOP NUMBER — EVERY SESSION</div>
+</div>
+
+<!-- WEEK BAR -->
+<div class="week-bar">
+  <div class="day-pill push" onclick="toggleSection('push')">
+    <div class="day-num">1</div>
+    <div class="day-label">Push</div>
+  </div>
+  <div class="day-pill pull" onclick="toggleSection('pull')">
+    <div class="day-num">2</div>
+    <div class="day-label">Pull</div>
+  </div>
+  <div class="day-pill legs" onclick="toggleSection('legs')">
+    <div class="day-num">3</div>
+    <div class="day-label">Legs</div>
+    <span class="sauna-badge">🔥</span>
+  </div>
+  <div class="day-pill shoulders" onclick="toggleSection('shoulders')">
+    <div class="day-num">4</div>
+    <div class="day-label">Shoulders</div>
+  </div>
+  <div class="day-pill arms" onclick="toggleSection('arms')">
+    <div class="day-num">5</div>
+    <div class="day-label">Arms</div>
+  </div>
+  <div class="day-pill conditioning" onclick="toggleSection('conditioning')">
+    <div class="day-num">6</div>
+    <div class="day-label">Cardio</div>
+    <span class="sauna-badge">🔥</span>
+  </div>
+  <div class="day-pill recovery" onclick="toggleSection('recovery')">
+    <div class="day-num">7</div>
+    <div class="day-label">Recovery</div>
+  </div>
+</div>
+
+<!-- SECTIONS -->
+<div class="sections">
+
+  <!-- DAY 1: PUSH -->
+  <div class="section push open" id="section-push">
+    <div class="section-header" onclick="toggleSection('push')">
+      <div class="section-dot"></div>
+      <div class="section-title">DAY 1 — PUSH</div>
+      <div class="section-meta">6 exercises · 20 sets</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <table class="exercise-table">
+        <thead>
+          <tr>
+            <th>Exercise</th>
+            <th>Sets</th>
+            <th>Range</th>
+            <th>Target</th>
+            <th>Tempo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ex-name"><span class="star">★</span> Incline DB Press</div></td>
+            <td><span class="sets-badge">4</span></td>
+            <td><span class="range-pill">8–10</span></td>
+            <td><span class="target-reps">10,10,10,10</span></td>
+            <td><span class="tempo-tag">3-1-1</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Machine Chest Press</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">10–12</span></td>
+            <td><span class="target-reps">12,12,12</span></td>
+            <td><span class="tempo-tag">3-1-1</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Cable Fly</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">12–15</span></td>
+            <td><span class="target-reps">15,15,15</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name"><span class="star">★</span> DB Shoulder Press</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">8–10</span></td>
+            <td><span class="target-reps">10,10,10</span></td>
+            <td><span class="tempo-tag">3-1-1</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Lateral Raise</div></td>
+            <td><span class="sets-badge">4</span></td>
+            <td><span class="range-pill">12–15</span></td>
+            <td><span class="target-reps">15,15,15,15</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Rope Pushdown</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">10–12</span></td>
+            <td><span class="target-reps">12,12,12</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DAY 2: PULL -->
+  <div class="section pull" id="section-pull">
+    <div class="section-header" onclick="toggleSection('pull')">
+      <div class="section-dot"></div>
+      <div class="section-title">DAY 2 — PULL</div>
+      <div class="section-meta">5 exercises · 16 sets</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <table class="exercise-table">
+        <thead>
+          <tr><th>Exercise</th><th>Sets</th><th>Range</th><th>Target</th><th>Tempo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ex-name"><span class="star">★</span> Lat Pulldown</div></td>
+            <td><span class="sets-badge">4</span></td>
+            <td><span class="range-pill">8–12</span></td>
+            <td><span class="target-reps">12,12,12,12</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name"><span class="star">★</span> Seated Row</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">10–12</span></td>
+            <td><span class="target-reps">12,12,12</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Chest-Supported Row</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">8–10</span></td>
+            <td><span class="target-reps">10,10,10</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Rear Delt Fly</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">12–15</span></td>
+            <td><span class="target-reps">15,15,15</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name"><span class="star">★</span> DB Curl</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">10–12</span></td>
+            <td><span class="target-reps">12,12,12</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DAY 3: LEGS -->
+  <div class="section legs" id="section-legs">
+    <div class="section-header" onclick="toggleSection('legs')">
+      <div class="section-dot"></div>
+      <div class="section-title">DAY 3 — LEGS 🔥 Sauna</div>
+      <div class="section-meta">5 exercises · 17 sets</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <table class="exercise-table">
+        <thead>
+          <tr><th>Exercise</th><th>Sets</th><th>Range</th><th>Target</th><th>Tempo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ex-name"><span class="star">★</span> Leg Press</div></td>
+            <td><span class="sets-badge">4</span></td>
+            <td><span class="range-pill">10–15</span></td>
+            <td><span class="target-reps">15,15,15,15</span></td>
+            <td><span class="tempo-tag">3-1-1</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Walking Lunges</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">10/leg</span></td>
+            <td><span class="target-reps">10 each leg</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Leg Curl</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">12–15</span></td>
+            <td><span class="target-reps">15,15,15</span></td>
+            <td><span class="tempo-tag">3-1-1</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Leg Extension</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">12–15</span></td>
+            <td><span class="target-reps">15,15,15</span></td>
+            <td><span class="tempo-tag">3-1-1</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Calf Raise</div></td>
+            <td><span class="sets-badge">4</span></td>
+            <td><span class="range-pill">12–15</span></td>
+            <td><span class="target-reps">15,15,15,15</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DAY 4: SHOULDERS + ABS -->
+  <div class="section shoulders" id="section-shoulders">
+    <div class="section-header" onclick="toggleSection('shoulders')">
+      <div class="section-dot"></div>
+      <div class="section-title">DAY 4 — SHOULDERS + ABS</div>
+      <div class="section-meta">4 exercises + abs · 14 sets</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <table class="exercise-table">
+        <thead>
+          <tr><th>Exercise</th><th>Sets</th><th>Range</th><th>Target</th><th>Tempo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ex-name"><span class="star">★</span> DB Shoulder Press</div></td>
+            <td><span class="sets-badge">4</span></td>
+            <td><span class="range-pill">8–10</span></td>
+            <td><span class="target-reps">10,10,10,10</span></td>
+            <td><span class="tempo-tag">3-1-1</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Lateral Raise</div></td>
+            <td><span class="sets-badge">4</span></td>
+            <td><span class="range-pill">12–15</span></td>
+            <td><span class="target-reps">15,15,15,15</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Cable Lateral</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">12</span></td>
+            <td><span class="target-reps">12,12,12</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Rear Delt Fly</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">15</span></td>
+            <td><span class="target-reps">15,15,15</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="abs-block">
+        <div class="abs-title">Abs Circuit</div>
+        <div class="abs-item"><span class="abs-dot"></span>Hanging Raises — 15 reps</div>
+        <div class="abs-item"><span class="abs-dot"></span>Cable Crunch — 15 reps</div>
+        <div class="abs-item"><span class="abs-dot"></span>Plank — 45–60 sec</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5: ARMS + ABS -->
+  <div class="section arms" id="section-arms">
+    <div class="section-header" onclick="toggleSection('arms')">
+      <div class="section-dot"></div>
+      <div class="section-title">DAY 5 — ARMS + ABS</div>
+      <div class="section-meta">5 exercises + abs · 15 sets</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <table class="exercise-table">
+        <thead>
+          <tr><th>Exercise</th><th>Sets</th><th>Range</th><th>Target</th><th>Tempo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ex-name">Close-Grip Press</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">10</span></td>
+            <td><span class="target-reps">10,10,10</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Skull Crushers</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">12</span></td>
+            <td><span class="target-reps">12,12,12</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Rope Pushdown</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">12</span></td>
+            <td><span class="target-reps">12,12,12</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name"><span class="star">★</span> DB Curl</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">10</span></td>
+            <td><span class="target-reps">10,10,10</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+          <tr>
+            <td><div class="ex-name">Preacher Curl</div></td>
+            <td><span class="sets-badge">3</span></td>
+            <td><span class="range-pill">12</span></td>
+            <td><span class="target-reps">12,12,12</span></td>
+            <td><span class="tempo-tag">2-1-2</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="abs-block">
+        <div class="abs-title">Abs Circuit</div>
+        <div class="abs-item"><span class="abs-dot"></span>Decline Sit-ups — 15 reps</div>
+        <div class="abs-item"><span class="abs-dot"></span>Cable Crunch — 15 reps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6: CONDITIONING -->
+  <div class="section conditioning" id="section-conditioning">
+    <div class="section-header" onclick="toggleSection('conditioning')">
+      <div class="section-dot"></div>
+      <div class="section-title">DAY 6 — CONDITIONING 🔥 Sauna</div>
+      <div class="section-meta">Cardio + Core · 3 rounds</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="cardio-block">
+        <div class="abs-title">Cardio</div>
+        <div class="abs-item"><span class="abs-dot"></span>Incline Walk — 20–30 min</div>
+      </div>
+      <div class="abs-block" style="margin-top:8px;">
+        <div class="abs-title">Core · 3 Rounds</div>
+        <div class="abs-item"><span class="abs-dot"></span>Hanging Raises — 12 reps</div>
+        <div class="abs-item"><span class="abs-dot"></span>Russian Twists — 20 reps</div>
+        <div class="abs-item"><span class="abs-dot"></span>Plank — 45 sec</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 7: RECOVERY -->
+  <div class="section recovery" id="section-recovery">
+    <div class="section-header" onclick="toggleSection('recovery')">
+      <div class="section-dot"></div>
+      <div class="section-title">DAY 7 — RECOVERY</div>
+      <div class="section-meta">Active Rest</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="abs-block">
+        <div class="abs-item"><span class="abs-dot"></span>10–15k Steps</div>
+        <div class="abs-item"><span class="abs-dot"></span>Full Body Stretch</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM CARDS -->
+<div class="bottom-grid">
+  <div class="info-card">
+    <div class="card-label">Progression Rule</div>
+    <div class="progression-row">
+      <span class="prog-range">Range 8–10</span>
+      <span class="prog-goal">Goal: 10</span>
+    </div>
+    <div class="progression-row">
+      <span class="prog-range">Range 10–12</span>
+      <span class="prog-goal">Goal: 12</span>
+    </div>
+    <div class="progression-row">
+      <span class="prog-range">Range 12–15</span>
+      <span class="prog-goal">Goal: 15</span>
+    </div>
+    <div style="margin-top:12px; font-family:'DM Mono',monospace; font-size:10px; color:#444; line-height:1.6;">
+      HIT THE TOP → INCREASE WEIGHT<br>
+      NEW WEIGHT → BUILD AGAIN
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="card-label">Nutrition</div>
+    <div class="nutrition-item">
+      <span class="nutr-label">Protein Daily</span>
+      <span class="nutr-val">180–200g</span>
+    </div>
+    <div class="nutrition-item">
+      <span class="nutr-label">Post-Workout</span>
+      <span class="nutr-val">Protein + Carbs</span>
+    </div>
+    <div class="nutrition-item">
+      <span class="nutr-label">Daily Steps</span>
+      <span class="nutr-val">10k–15k</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="card-label">Sauna Days</div>
+    <div class="sauna-item">
+      <span class="sauna-day">Day 3 — Legs</span>
+      <span class="sauna-check">✓</span>
+    </div>
+    <div class="sauna-item">
+      <span class="sauna-day">Day 6 — Conditioning</span>
+      <span class="sauna-check">✓</span>
+    </div>
+    <div style="margin-top:14px; font-family:'DM Mono',monospace; font-size:10px; color:#333; line-height:1.6;">
+      HIT WORKOUT<br>
+      AIM FOR TOP REPS<br>
+      IMPROVE EVERY SESSION
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleSection(id) {
+    const el = document.getElementById('section-' + id);
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
